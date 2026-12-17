@@ -40,8 +40,9 @@ let imageReadiness;
 export function preloadIntroAssets() {
   return imageReadiness ??= Promise.all([
     radhaKrishnaAsset(), botanicalAsset(),
-    'envelope-botanical-overlay.webp', 'envelope-paper-texture.webp',
-    'ivory-paper-texture.webp', 'wax-seal-texture.webp',
+    // The permanent dark palette uses the SVG surface and botanical backdrop
+    // in place of the envelope and ivory paper textures.
+    'envelope-botanical-overlay.webp', 'wax-seal-texture.webp',
     'ganesha-seal-engraving.webp',
     'couple-calligraphy-groom-gold.svg', 'couple-calligraphy-bride-gold.svg',
     'ganesha-seal-gold.svg', 'envelope-dark-surface.svg',
