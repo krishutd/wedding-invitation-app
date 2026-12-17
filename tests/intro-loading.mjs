@@ -72,6 +72,7 @@ try {
     check(!(await page.locator('.envelope-stage').isDisabled()), 'Envelope still disabled');
     check(!requests.some(url => /fonts\.(googleapis|gstatic)\.com/.test(url)), 'External font dependency');
     check(!requests.some(url => url.endsWith('/envelope-botanical-background.webp')), 'Unused light background downloaded');
+    check(!requests.some(url => /\/(envelope|ivory)-paper-texture\.webp$/.test(url)), 'Unused paper texture downloaded');
     console.log(`PASS ${mode}: delayed download, decoding and fonts; complete reveal`);
     await context.close();
   }
